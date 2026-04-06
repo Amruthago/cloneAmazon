@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/product.css">
+  
+</head>
+<body>
+  <!-- ✅ Navbar -->
+  <div class="navbar">
+    <h1>Amazon Clone</h1>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    </div>
+  </div>
+
+  <!-- ✅ Product Section -->
+  <main>
+    <div id="product-details" class="product-page"></div>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get('id'));
+    const product = products.find(p => p.id === id);
+
+    if (product) {
+      // Calculate discount
+      const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100);
+
+      document.getElementById('product-details').innerHTML = `
+        <div class="product-image">
+          <img src="${product.image}" alt="${product.name}">
+        </div>
+        <div class="product-info">
+          <h2>${product.name}</h2>
+          <p class="rating">⭐ ${product.rating} | 5,000+ ratings</p>
+          <p>
+            <span class="discount">-${discount}%</span>
+            <span class="price">₹${product.price}</span>
+            <span class="mrp">M.R.P: ₹${product.mrp}</span>
+          </p>
+          <p>${product.description}</p>
+
+          <!-- ✅ Offers Section -->
+          <div class="offers">
+            <h4>Available Offers</h4>
+            <div class="offers-list">
+              <div class="offer-card">💳 Bank Offer: 10% off with SBI Credit Cards</div>
+              <div class="offer-card">💰 Cashback: Upto ₹50 cashback on Amazon Pay</div>
+              <div class="offer-card">🚚 Free Delivery on orders above ₹499</div>
+            </div>
+          </div>
+
+          <div class="button-group">
+            <button class="add-cart" onclick="addToCart(${product.id})">Add to Cart</button>
+            <button class="buy-now">Buy Now</button>
+          </div>
+        </div>
+      `;
+    } else {
+      document.getElementById('product-details').innerHTML = `<p>Product not found!</p>`;
+    }
+  </script>
+</body>
+</html>

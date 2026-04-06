@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>Amazon Clone</h1>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="cart.html">🛒Cart (<span id="cart-count">0</span>)</a>
+    </div>
+  </div>
+
+  <!-- Cart Container -->
+  <div class="cart-container">
+    <h2>Your Shopping Cart</h2>
+    <div id="cart-items"></div>
+
+    <div class="cart-summary">
+      <h3 id="cart-total">Total: ₹0</h3>
+      <button class="checkout-btn">Proceed to Buy</button>
+    </div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    function renderCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let container = document.getElementById("cart-items");
+      let total = 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = "<p>Your cart is empty.</p>";
+        document.getElementById("cart-total").textContent = "Total: ₹0";
+        return;
+      }
+
+      container.innerHTML = "";
+      cart.forEach((item, index) => {
+        total += item.price;
+
+        container.innerHTML += `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="cart-info">
+              <h4>${item.name}</h4>
+              <p>Price: ₹${item.price}</p>
+            </div>
+            <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+          </div>
+        `;
+      });
+
+      document.getElementById("cart-total").textContent = "Total: ₹" + total;
+    }
+
+    function removeFromCart(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      renderCart();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCart();
+      updateCartCount();
+    });
+  </script>
+</body>
+</html>
